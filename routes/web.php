@@ -6,8 +6,8 @@ use App\Http\Controllers\CategoriaController;
 
 Route::get('/', [BlogController::class, 'index'])->name('blog.index');
 
-Route::post('/postagem', [BlogController::class, 'storePostagem'])->name('postagem.store');
+Route::post('/postagem', [BlogController::class, 'salvarPostagem'])->name('postagem.salvar');
 
-Route::post('/comentario', [BlogController::class, 'storeComentario'])->name('comentario.store');
+Route::post('/comentario', [BlogController::class, 'salvarComentario'])->name('comentario.salvar');
 
 Route::resource('categorias', CategoriaController::class);

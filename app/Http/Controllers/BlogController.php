@@ -27,7 +27,7 @@ class BlogController extends Controller
         return view('blog.index', compact('postagens', 'categorias'));
     }
     //salva uma nova postagem
-    public function storePostagem(Request $request) {
+    public function salvarPostagem(Request $request) {
         //validação dos dados recebidos
         $request->validate([
             'titulo' => 'required|max:60',//não pode deixar o titulo em branco nem mais de 60 caracteres
@@ -46,7 +46,7 @@ class BlogController extends Controller
     }
 
     //salva um comentário
-    public function storeComentario(Request $request) {
+    public function salvarComentario(Request $request) {
         $request->validate([
             'postagem_id' => 'required|exists:postagens,id',//garante que o ID enviado pelo formulário realmente exista
             'texto' => 'required'//não pode deixar em branco
